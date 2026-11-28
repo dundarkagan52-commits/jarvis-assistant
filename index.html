@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030914">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{--cyan:#42dfff;--blue:#168dff;--bg:#030914}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#0a2440 0%,#061326 35%,#020711 78%);color:#dffaff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+.screen{position:relative;width:100%;height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 24px);isolation:isolate}
+.screen:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(rgba(58,190,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(58,190,255,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 75%)}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;letter-spacing:.18em;font-size:10px;color:#75cce9}
+.brand{font-size:13px;font-weight:600;letter-spacing:.42em;text-shadow:0 0 15px #36caff}
+.status{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;color:#83dff4}
+.dot{width:6px;height:6px;border-radius:50%;background:#54e6ff;box-shadow:0 0 10px #54e6ff}
+.core-wrap{position:relative;width:min(82vw,390px);aspect-ratio:1;display:grid;place-items:center;margin-top:-12px}
+.glow{position:absolute;width:65%;height:65%;border-radius:50%;background:#0b8fff;filter:blur(55px);opacity:.16;transition:opacity .4s,filter .4s}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(63,211,255,.45);box-shadow:0 0 18px rgba(32,174,255,.16),inset 0 0 18px rgba(32,174,255,.08)}
+.r1{inset:4%;border-style:dashed;animation:spin 34s linear infinite}
+.r2{inset:11%;border-width:2px;border-color:rgba(46,174,255,.75);border-left-color:transparent;border-bottom-color:rgba(46,174,255,.2);animation:spin 12s linear infinite reverse}
+.r3{inset:18%;border-style:dotted;animation:spin 20s linear infinite}
+.r4{inset:25%;border-width:2px;border-color:rgba(91,232,255,.7);border-top-color:transparent;animation:spin 7s linear infinite}
+.tick{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(74,219,255,.8) 0deg 1deg,transparent 1deg 15deg);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px),#000 calc(100% - 1px),transparent calc(100% - 1px));opacity:.55;animation:spin 50s linear infinite}
+.center{position:relative;width:43%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0c3a60 0%,#061a31 58%,#020b17 72%);border:1px solid rgba(91,229,255,.85);box-shadow:0 0 24px rgba(26,184,255,.5),inset 0 0 28px rgba(34,178,255,.25)}
+.center:before,.center:after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(107,235,255,.6)}
+.center:after{inset:20%;border-color:rgba(66,196,255,.4);box-shadow:0 0 18px rgba(49,190,255,.3)}
+.pulse{position:absolute;width:13%;height:13%;border-radius:50%;background:#a5f7ff;box-shadow:0 0 10px #fff,0 0 25px #38dfff,0 0 55px #168dff;animation:pulse 2.4s ease-in-out infinite}
+.wave{position:absolute;inset:32%;display:flex;align-items:center;justify-content:center;gap:4px;z-index:2;opacity:.75}
+.wave i{display:block;width:3px;height:13%;border-radius:5px;background:#8af4ff;box-shadow:0 0 8px #35dfff;animation:wave 1s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}.wave i:nth-child(4n){animation-delay:.45s}
+.readout{text-align:center;margin-top:-10px}
+.readout h1{font-size:clamp(24px,7vw,34px);font-weight:300;letter-spacing:.42em;margin:0 0 12px 0;padding-left:.42em;text-shadow:0 0 18px rgba(68,216,255,.5)}
+.readout p{margin:0;color:#75cde8;font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.controls{width:100%;display:flex;justify-content:center;gap:14px;margin-top:16px}
+button{border:1px solid rgba(91,221,255,.45);background:rgba(7,37,61,.72);color:#c8f7ff;border-radius:999px;padding:14px 18px;font-size:11px;letter-spacing:.12em;min-width:112px;box-shadow:0 0 18px rgba(22,143,255,.12);backdrop-filter:blur(10px)}
+button.primary{background:linear-gradient(135deg,rgba(10,115,174,.65),rgba(8,43,75,.85));border-color:#65eaff;box-shadow:0 0 22px rgba(42,196,255,.22)}
+button:active{transform:scale(.97)}
+.bottom{width:100%;display:flex;justify-content:space-between;color:#4b91ad;font-size:9px;letter-spacing:.16em}
+body.listening .glow{opacity:.34;filter:blur(65px)}
+body.listening .center{box-shadow:0 0 35px rgba(26,184,255,.8),inset 0 0 34px rgba(34,178,255,.4)}
+body.speaking .glow{opacity:.42}
+body.speaking .wave i{animation-duration:.38s}
+body.speaking .r2{animation-duration:3s}
+body.speaking .center{box-shadow:0 0 45px rgba(26,184,255,.9),inset 0 0 38px rgba(34,178,255,.45)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+@keyframes wave{0%,100%{transform:scaleY(.45);opacity:.55}50%{transform:scaleY(2.1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:10s!important}}
+</style>
+</head>
+<body>
+<main class="screen">
+  <header class="top"><span>STARK INDUSTRIES</span><span class="status"><span class="dot"></span><span id="status">SİSTEM HAZIR</span></span></header>
+  <div class="brand">PERSONAL AI SYSTEM</div>
+  <section class="core-wrap" aria-label="JARVIS holografik çekirdek">
+    <div class="glow"></div><div class="ring r1"></div><div class="tick"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+    <div class="center"><div class="pulse"></div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="readout"><h1>J.A.R.V.I.S.</h1><p id="message">SİZİN KOMUTUNUZU BEKLİYORUM</p>
+<div class="controls">
+  <button class="primary" id="listen">DİNLEME MODU</button>
+  <button id="speak">KONUŞMA MODU</button>
+</div>  </section>
+  <footer class="bottom"><span>VOICE INTERFACE // 01</span><span id="clock">--:--:--</span><span>ONLINE</span></footer>
+</main>
+<script>
+const statusEl=document.getElementById('status'), message=document.getElementById('message');
+let recognition = null;
+
+function setMode(mode) {
+  if (mode === 'listening') {
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      statusEl.textContent = 'Ses tanıma desteklenmiyor';
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = 'tr-TR';
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => {
+      document.body.classList.add('listening');
+      statusEl.textContent = 'Sizi dinliyorum';
+    };
+
+    recognition.onresult = (event) => {
+      let transcript = '';
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      message.textContent = transcript;
+    };
+
+    recognition.onerror = () => {
+      statusEl.textContent = 'Ses algılanamadı';
+    };
+
+    recognition.onend = () => {
+      document.body.classList.remove('listening');
+      statusEl.textContent = 'Hazır';
+    };
+
+    recognition.start();
+  }
+
+  if (mode === 'speaking') {
+    const speech = new SpeechSynthesisUtterance(message.textContent);
+    speech.lang = 'tr-TR';
+    window.speechSynthesis.speak(speech);
+  }
+}
+
+document.getElementById('listen').addEventListener('click', () => {
+  setMode('listening');
+});
+
+document.getElementById('speak').addEventListener('click', () => {
+  setMode('speaking');
+});
+function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
